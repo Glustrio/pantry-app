@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pantry App
 
-## Getting Started
+A personal pantry tracker that uses AI to suggest recipes 
+based on ingredients you already have in your pantry (hence the name of the app). This app was inspired by me having to learn to cook with stuff we already have.
 
-First, run the development server:
+## Tech Stack
+- Next.js 14 (App Router)
+- TypeScript
+- Supabase (database + auth)
+- Tailwind CSS
+- Claude API (Haiku)
+- Vercel (deployment)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Planned Features
+- Email/password sign-in via Supabase Auth
+- Add and delete pantry ingredients
+- AI-powered recipe suggestions based on current pantry
+- Save favorite recipes
+- Protected routes uch that all data private to signed-in user
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages / Routes
+| Route | Description |
+|---|---|
+| `/login` | Sign in / sign up |
+| `/pantry` | View and manage your pantry items |
+| `/suggest` | Get AI recipe suggestions from your pantry |
+| `/saved` | View your saved recipes |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database Schema (initial)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### pantry_items
+| Column | Type | Description |
+|---|---|---|
+| id | uuid | Primary key |
+| user_id | uuid | References auth.users |
+| name | text | Ingredient name |
+| category | text | e.g. protein, vegetable, sauce |
+| created_at | timestamp | Auto-generated |
 
-## Learn More
+### saved_recipes
+| Column | Type | Description |
+|---|---|---|
+| id | uuid | Primary key |
+| user_id | uuid | References auth.users |
+| title | text | Recipe name |
+| description | text | AI-generated recipe summary |
+| ingredients | text[] | Ingredients used |
+| created_at | timestamp | Auto-generated |
 
-To learn more about Next.js, take a look at the following resources:
+## Auth Flow
+Users sign in with email and password via Supabase Auth. 
+All routes except `/login` are protected. Pantry items and 
+saved recipes are scoped to the signed-in user via user_id.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Usage
+Custom Next.js server-side route `/api/suggest` sends the 
+user's pantry items to Claude Haiku and returns recipe 
+suggestions. API key is never exposed to the client.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Known Issues
+None yet as the project in initial setup phase.
 
-## Deploy on Vercel
+## Future Improvements
+- Filter pantry by category
+- Save full recipe instructions
+- Weekly meal planning view
+- Nutrition (but not sure how to do that)
+- Calories tracking
+- Expand into fitness app because this is really future scoped
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Reflection
+To be completed at project end.
